@@ -1,5 +1,8 @@
+import { renderizarMontagemSessao } from "./telas/estudar.js";
 import { renderizarMateriais } from "./telas/materiais.js";
+import { renderizarResultado } from "./telas/resultado.js";
 import { renderizarResumo } from "./telas/resumo.js";
+import { renderizarSessao } from "./telas/sessao.js";
 
 const rotas = [
   { padrao: /^\/?$/, nome: "materiais", renderizar: (conteudo) => renderizarMateriais(conteudo) },
@@ -8,7 +11,16 @@ const rotas = [
     nome: "materiais",
     renderizar: (conteudo, [slug], consulta) => renderizarResumo(conteudo, slug, consulta),
   },
+  { padrao: /^\/estudar$/, nome: "estudar", renderizar: (conteudo, _, consulta) => renderizarMontagemSessao(conteudo, consulta) },
+  { padrao: /^\/sessao\/(\d+)$/, nome: "estudar", renderizar: (conteudo, [sessaoId]) => renderizarSessao(conteudo, sessaoId) },
+  {
+    padrao: /^\/sessao\/(\d+)\/resultado$/,
+    nome: "estudar",
+    renderizar: (conteudo, [sessaoId]) => renderizarResultado(conteudo, sessaoId),
+  },
 ];
+
+let limparTelaAnterior = null;
 
 function lerRotaAtual() {
   const [caminho, textoConsulta = ""] = window.location.hash.replace(/^#/, "").split("?");
@@ -26,8 +38,12 @@ async function rotear() {
     else link.removeAttribute("aria-current");
   }
 
+  if (limparTelaAnterior) limparTelaAnterior();
+  limparTelaAnterior = null;
   conteudo.replaceChildren();
-  await rota.renderizar(conteudo, parametros, consulta);
+  // A tela pode devolver uma função de limpeza (ex.: remover atalhos de teclado da sessão).
+  const limpeza = await rota.renderizar(conteudo, parametros, consulta);
+  if (typeof limpeza === "function") limparTelaAnterior = limpeza;
   const titulo = conteudo.querySelector("h1");
   if (titulo && !consulta.has("secao") && !consulta.has("topico")) {
     titulo.focus({ preventScroll: true });

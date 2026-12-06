@@ -60,10 +60,9 @@ export function criarAlertaDeErro(mensagem) {
 }
 
 export function criarCabecalhoDaTela(titulo, descricao) {
-  return [
-    criarElemento("h1", { classe: "titulo-tela", tabindex: "-1", texto: titulo }),
-    descricao ? criarElemento("p", { classe: "descricao-tela", texto: descricao }) : null,
-  ];
+  const elementos = [criarElemento("h1", { classe: "titulo-tela", tabindex: "-1", texto: titulo })];
+  if (descricao) elementos.push(criarElemento("p", { classe: "descricao-tela", texto: descricao }));
+  return elementos;
 }
 
 export function lerPreferencia(chave, valorPadrao) {

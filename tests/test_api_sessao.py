@@ -96,6 +96,15 @@ def test_obter_sessao_tambem_nao_traz_gabarito(ambiente):
     assert not coletar_chaves(dados) & CHAVES_DO_GABARITO
 
 
+def test_obter_sessao_informa_as_questoes_ja_respondidas(ambiente):
+    sessao = criar_sessao(ambiente, [SLUG_PADRAO])
+    assert sessao["respondidas"] == []
+    questao = sessao["questoes"][2]
+    responder(ambiente, sessao, questao, resposta_errada(ambiente, questao))
+    dados = ambiente.cliente.get(f"/api/sessoes/{sessao['sessao_id']}").json()
+    assert dados["respondidas"] == [questao["questao_id"]]
+
+
 def test_sessao_tem_todas_as_questoes_por_padrao_e_mostra_material_e_topico(ambiente):
     sessao = criar_sessao(ambiente, [SLUG_PADRAO])
     assert sessao["total"] == TOTAL_QUESTOES_POR_MATERIAL

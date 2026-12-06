@@ -5,10 +5,10 @@ from typing import Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Request
 from pydantic import BaseModel, Field, StrictBool, StrictInt
-from sqlmodel import Session
+from sqlmodel import Session, select
 
 from app import sessoes
-from app.banco import MODO_ALEATORIO, Sessao
+from app.banco import MODO_ALEATORIO, Resposta, Sessao
 from app.estatisticas import calcular_estatisticas, resumo_por_material, zerar_historico
 from app.materiais import CatalogoMateriais, MaterialCarregado, texto_da_questao
 from app.reportes import criar_reporte, listar_reportes
@@ -87,9 +87,16 @@ def listar_materiais(sessao_banco: Session, catalogo: CatalogoMateriais) -> dict
     }
 
 
-def descrever_sessao(catalogo: CatalogoMateriais, sessao: Sessao) -> dict:
+def descrever_sessao(sessao_banco: Session, catalogo: CatalogoMateriais, sessao: Sessao) -> dict:
     questoes = sessoes.questoes_sem_gabarito(catalogo, sessao)
-    return {"sessao_id": sessao.id, "modo": sessao.modo, "total": len(questoes), "questoes": questoes}
+    respondidas = sessao_banco.exec(select(Resposta.questao_id).where(Resposta.sessao_id == sessao.id)).all()
+    return {
+        "sessao_id": sessao.id,
+        "modo": sessao.modo,
+        "total": len(questoes),
+        "questoes": questoes,
+        "respondidas": list(respondidas),
+    }
 
 
 @rotas_api.get("/materiais")
@@ -126,7 +133,7 @@ def rota_criar_sessao(
     sessao = sessoes.montar_sessao(
         sessao_banco, catalogo, pedido.materiais, pedido.tipo, pedido.quantidade, pedido.modo, hoje, gerador
     )
-    return descrever_sessao(catalogo, sessao)
+    return descrever_sessao(sessao_banco, catalogo, sessao)
 
 
 @rotas_api.get("/sessoes/{sessao_id}")
@@ -135,7 +142,7 @@ def rota_obter_sessao(
     sessao_banco: Session = Depends(obter_sessao_banco),
     catalogo: CatalogoMateriais = Depends(obter_catalogo),
 ) -> dict:
-    return descrever_sessao(catalogo, sessoes.obter_sessao(sessao_banco, sessao_id))
+    return descrever_sessao(sessao_banco, catalogo, sessoes.obter_sessao(sessao_banco, sessao_id))
 
 
 @rotas_api.post("/sessoes/{sessao_id}/respostas")
@@ -169,7 +176,7 @@ def rota_refazer_erradas(
 ) -> dict:
     sessao_original = sessoes.obter_sessao(sessao_banco, sessao_id)
     nova_sessao = sessoes.refazer_erradas(sessao_banco, catalogo, sessao_original, hoje, gerador)
-    return descrever_sessao(catalogo, nova_sessao)
+    return descrever_sessao(sessao_banco, catalogo, nova_sessao)
 
 
 @rotas_api.get("/estatisticas")

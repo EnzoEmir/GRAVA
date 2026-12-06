@@ -134,7 +134,8 @@ function criarCartaoMaterial(material) {
     criarElemento(
       "div",
       { classe: "acoes-cartao" },
-      criarElemento("a", { classe: "botao botao-secundario", href: `#/resumo/${material.id}`, texto: "Ler resumo" })
+      criarElemento("a", { classe: "botao botao-secundario", href: `#/resumo/${material.id}`, texto: "Ler resumo" }),
+      criarElemento("a", { classe: "botao botao-discreto", href: `#/estudar?material=${material.id}`, texto: "Estudar" })
     )
   );
 }
