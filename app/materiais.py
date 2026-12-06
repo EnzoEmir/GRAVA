@@ -3,10 +3,14 @@ from pathlib import Path
 
 from validador.caminhos import PASTA_EXEMPLOS, PASTA_MATERIAIS, listar_pastas_de_materiais
 from validador.material import validar_material
-from validador.modelos import ArquivoQuestoes, Questao, Topico
+from validador.modelos import ArquivoQuestoes, Questao, QuestaoMultiplaEscolha, Topico
 
 ORIGEM_MATERIAIS = "materiais"
 ORIGEM_EXEMPLOS = "exemplos"
+
+
+def texto_da_questao(questao: Questao) -> str:
+    return questao.enunciado if isinstance(questao, QuestaoMultiplaEscolha) else questao.afirmacao
 
 
 @dataclass
