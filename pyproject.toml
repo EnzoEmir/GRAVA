@@ -1,3 +1,7 @@
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
+filterwarnings = [
+    # O httpx continua nas dependências porque as versões do Starlette anteriores ao httpx2 só funcionam com ele.
+    "ignore:Using `httpx` with `starlette.testclient` is deprecated",
+]
