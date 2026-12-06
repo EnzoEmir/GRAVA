@@ -12,6 +12,7 @@ from app.banco import MODO_ALEATORIO, Sessao
 from app.estatisticas import calcular_estatisticas, resumo_por_material, zerar_historico
 from app.materiais import CatalogoMateriais, MaterialCarregado, texto_da_questao
 from app.reportes import criar_reporte, listar_reportes
+from app.resumo import renderizar_resumo
 
 rotas_api = APIRouter(prefix="/api")
 
@@ -104,6 +105,14 @@ def rota_recarregar_materiais(
 ) -> dict:
     catalogo.recarregar()
     return listar_materiais(sessao_banco, catalogo)
+
+
+@rotas_api.get("/materiais/{material_id}/resumo")
+def rota_resumo(material_id: str, catalogo: CatalogoMateriais = Depends(obter_catalogo)) -> dict:
+    material = catalogo.obter(material_id)
+    if material is None:
+        raise HTTPException(status_code=404, detail="Material não encontrado.")
+    return renderizar_resumo(material)
 
 
 @rotas_api.post("/sessoes", status_code=201)

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GRAVA</title>
+  <script src="/estatico/js/tema-inicial.js"></script>
+  <link rel="stylesheet" href="/estatico/css/estilos.css">
+</head>
+<body>
+  <a class="pular-para-conteudo" href="#conteudo" id="link-pular">Pular para o conteúdo</a>
+  <header class="cabecalho">
+    <div class="cabecalho-interno">
+      <a class="marca" href="#/">
+        <span class="marca-nome">GRAVA</span>
+        <span class="marca-sigla">Gera Resumos, Avalia e Verifica o Aprendizado</span>
+      </a>
+      <nav class="navegacao" aria-label="Principal">
+        <a href="#/" data-rota="materiais">Materiais</a>
+      </nav>
+      <button type="button" class="botao botao-discreto" id="botao-tema" aria-pressed="false">Tema escuro</button>
+    </div>
+  </header>
+  <main id="conteudo" tabindex="-1"></main>
+  <div class="anuncio-leitor-tela" aria-live="polite" id="anuncios"></div>
+  <script type="module" src="/estatico/js/app.js"></script>
+</body>
+</html>
