@@ -389,7 +389,6 @@ details > summary {
   border-radius: var(--raio);
 }
 
-/* Leitura do resumo */
 .layout-resumo {
   display: grid;
   grid-template-columns: 16rem minmax(0, 1fr);
@@ -558,7 +557,6 @@ details > summary {
   color: var(--cor-erro);
 }
 
-/* Montagem da sessão */
 .formulario-sessao {
   display: flex;
   flex-direction: column;
@@ -632,7 +630,6 @@ details > summary {
   font-weight: 600;
 }
 
-/* Sessão */
 .cartao-questao {
   max-width: 52rem;
 }
@@ -883,7 +880,6 @@ details > summary {
   display: none;
 }
 
-/* Fim da sessão */
 .placar {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
@@ -944,7 +940,6 @@ details > summary {
   }
 }
 
-/* Estatísticas */
 .secao-estatisticas {
   margin-top: 2.25rem;
 }

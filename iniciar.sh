@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Inicia o GRAVA no Linux (e no macOS): cria o ambiente virtual e instala as dependências na primeira vez.
-# Opções são repassadas ao app, ex.: ./iniciar.sh --porta 8080 --sem-navegador
+# Opções são repassadas ao app, ex.: bash iniciar.sh --porta 8080 --sem-navegador
 set -euo pipefail
 cd "$(dirname "$0")"
 
