@@ -17,16 +17,18 @@ Se `$ARGUMENTS` estiver vazio ou o arquivo não existir, liste o que há em `ent
 4. Crie `materiais/<slug>/` e copie o documento para `materiais/<slug>/original.<ext>` (extensão em minúsculas).
 5. Descubra o total de páginas: `python -m validador.ferramentas paginas materiais/<slug>/original.<ext>`. Em TXT, MD e DOCX, uma "página" é um bloco de até 3000 caracteres; use sempre essa contagem.
 6. Rode `python -m validador.ferramentas extrair materiais/<slug>/original.<ext>` e anote a pasta de saída e os avisos:
-   - páginas com pouco ou nenhum texto: leia como imagem (podem ser escaneadas ou só figuras);
+   - páginas com pouco ou nenhum texto: podem ser escaneadas ou só figuras, e a imagem delas é a fonte principal;
    - PPTX/DOCX com imagens, gráficos ou diagramas que a extração não captura: **avise o usuário** e sugira exportar para PDF; pergunte se deve continuar assim mesmo.
+7. Se for PDF, gere a imagem de cada página: `python -m validador.ferramentas imagens materiais/<slug>/original.pdf` (grava `pagina-NNN.png` numa pasta temporária, na mesma numeração da extração e do `cobertura.md`).
 
 ## Passo 2: leitura completa e `cobertura.md`
 
-1. Leia o documento **inteiro, página por página**. Não pule páginas e não leia por amostragem. No PDF, use a ferramenta Read:
-   - PDF pequeno (até 10 páginas): leia o arquivo inteiro de uma vez, **sem** o parâmetro de páginas; as páginas vêm como texto e como imagem;
-   - PDF maior: leia em blocos com o parâmetro de páginas, respeitando o limite por leitura. Esse modo precisa do `pdftoppm` (pacote poppler) instalado; se a ferramenta disser que ele falta, **pare e avise o usuário** (instalação no README) em vez de ler só o texto extraído.
-2. Em slides e em páginas com tabelas, diagramas, gráficos ou figuras, **olhe a página como imagem** e considere o conteúdo visual, não só o texto. Para PPTX, DOCX, TXT e MD, leia os arquivos `pagina-NNN.txt` da extração.
-3. Escreva `materiais/<slug>/cobertura.md` neste formato (o validador lê estas duas tabelas):
+1. Leia o documento **inteiro, página por página**. Não pule páginas e não leia por amostragem.
+   - **PDF:** para cada página, leia o `pagina-NNN.txt` da extração **e** abra o `pagina-NNN.png` com a ferramenta Read. Olhe a imagem de **todas** as páginas: só vendo a página dá para saber se há tabela, diagrama, gráfico, figura ou fórmula que o texto extraído perdeu ou embaralhou. Não abra o PDF direto na ferramenta Read. Se as letras de uma imagem ficarem pequenas demais, gere de novo com `--dpi 200`.
+   - **PPTX, DOCX, TXT e MD:** leia os arquivos `pagina-NNN.txt` da extração.
+2. Considere o conteúdo visual (tabelas, diagramas, gráficos, figuras), não só o texto.
+3. Em documentos longos, leia em blocos de cerca de 10 páginas e já escreva as linhas do `cobertura.md` de cada bloco antes de seguir, para não depender da memória da conversa.
+4. Escreva `materiais/<slug>/cobertura.md` neste formato (o validador lê estas duas tabelas):
 
 ```markdown
 # Cobertura: <título do documento>

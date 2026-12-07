@@ -20,7 +20,7 @@ Projeto de estudo: a partir de PDFs, slides ou textos, o Claude Code gera resumo
 ## Como o processamento funciona
 
 1. O usuário coloca o documento em `entrada/` e roda `/estudar entrada/<arquivo>` (`.claude/commands/estudar.md`).
-2. O documento é lido **inteiro**, página por página (como imagem quando há tabela, diagrama ou slide), e são gerados em `materiais/<slug>/`: `original.<ext>`, `cobertura.md` (uma linha por página + tópicos consolidados), `resumo.md` e `questoes.json`.
+2. O documento é lido **inteiro**, página por página (no PDF, o texto e a imagem de cada página), e são gerados em `materiais/<slug>/`: `original.<ext>`, `cobertura.md` (uma linha por página + tópicos consolidados), `resumo.md` e `questoes.json`.
 3. O validador confere o formato (`python -m validador materiais/<slug> --antes-da-verificacao`).
 4. O subagente **`verificador`** (`.claude/agents/verificador.md`), sem acesso ao raciocínio de quem escreveu, responde às questões às cegas, confere o resumo afirmação por afirmação e cada questão contra o original, e grava uma rodada no `verificacao.md` (com os hashes SHA-256 do `questoes.json` e do `resumo.md`). Reprovou: corrige e verifica de novo o conteúdo inteiro (até 3 rodadas com correções, depois só remoções e uma rodada de confirmação).
 5. Só com `APROVADO` o material está pronto. Se o `questoes.json` ou o `resumo.md` mudar depois, o validador e o app passam a recusar o material até rodar `/revisar <slug>` (`.claude/commands/revisar.md`), que também trata os erros reportados no app.
@@ -39,6 +39,7 @@ Use o Python do `.venv` (`.venv/Scripts/python` no Windows, `.venv/bin/python` n
 | `python -m validador <pasta> --antes-da-verificacao` | confere só o formato, antes da verificação |
 | `python -m validador.ferramentas paginas <arquivo>` | total de páginas (TXT/MD/DOCX: blocos de 3000 caracteres) |
 | `python -m validador.ferramentas extrair <arquivo>` | texto de cada página em `pagina-NNN.txt` + avisos |
+| `python -m validador.ferramentas imagens <arquivo.pdf>` | imagem de cada página do PDF em `pagina-NNN.png` |
 | `python -m validador.ferramentas questoes-cegas <pasta>` | questões sem gabarito para o verificador |
 | `python -m validador.ferramentas modelo-rodada <pasta> --rodada N` | esqueleto de uma rodada do `verificacao.md`, com hashes |
 | `python -m validador.ferramentas comparar-respostas <pasta> <respostas.json>` | compara as respostas às cegas com o gabarito |

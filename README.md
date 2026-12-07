@@ -8,7 +8,7 @@ A prioridade do projeto é o **conteúdo correto**: um resumo com erro ou uma qu
 
 O projeto tem duas partes independentes.
 
-**1. Processamento dos documentos, feito pelo Claude Code.** Você coloca um documento em `entrada/` e roda o comando `/estudar` no Claude Code. Ele lê o documento inteiro, página por página (olhando como imagem as páginas com tabelas, diagramas e slides), e gera em `materiais/<nome-do-material>/`:
+**1. Processamento dos documentos, feito pelo Claude Code.** Você coloca um documento em `entrada/` e roda o comando `/estudar` no Claude Code. Ele lê o documento inteiro, página por página (no PDF, o texto e a imagem de cada página, para não perder tabelas, diagramas e figuras), e gera em `materiais/<nome-do-material>/`:
 
 | Arquivo | O que é |
 |---|---|
@@ -41,7 +41,6 @@ Os resumos e as questões ficam nos arquivos de `materiais/`. O banco `dados/pro
 
 - **Python 3.11 ou mais novo.** É o único requisito para usar o app.
 - **[Claude Code](https://code.claude.com/docs/pt/overview)**, para processar documentos novos (por exemplo, a extensão do Claude Code no VS Code). Sem ele, o app funciona normalmente com os materiais já processados e com o material de exemplo.
-- **Poppler** (programa `pdftoppm`), só para processar **PDFs com mais de 10 páginas**. É o que permite ao Claude Code ver essas páginas como imagem. Veja [como instalar](#pdfs-com-mais-de-10-páginas-poppler).
 
 ## Instalação e execução
 
@@ -115,15 +114,6 @@ Dicas:
 - Em PPTX e DOCX, imagens, gráficos e diagramas não entram na extração de texto. O `/estudar` avisa quando encontra esses elementos e sugere exportar o arquivo para PDF, que é lido também como imagem.
 - Em TXT, MD e DOCX, uma "página" é um bloco de até 3000 caracteres. É essa a numeração usada nas referências de página.
 - Quando o documento é ambíguo, contraditório ou ilegível num ponto, o resumo marca o trecho com **Atenção** e não cria questão sobre ele.
-
-### PDFs com mais de 10 páginas (poppler)
-
-O Claude Code só consegue ver como imagem as páginas de um PDF com mais de 10 páginas se o programa `pdftoppm`, do pacote **poppler**, estiver instalado. Sem ele, o `/estudar` para e avisa, em vez de ler só o texto e perder tabelas e diagramas.
-
-- **Linux:** `sudo apt install poppler-utils` (Debian e Ubuntu) ou `sudo dnf install poppler-utils` (Fedora).
-- **Windows:** baixe a versão mais recente em [poppler-windows](https://github.com/oschwartz10612/poppler-windows/releases), extraia e adicione a pasta `Library\bin` ao `PATH`. Depois, abra o VS Code de novo.
-
-Para conferir, rode `pdftoppm -v` num terminal novo.
 
 ## Usando o app
 

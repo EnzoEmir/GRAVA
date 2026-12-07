@@ -16,7 +16,7 @@ Use o Python do ambiente virtual do projeto: `.venv/Scripts/python` no Windows o
 ## 2. Erros reportados no app
 
 1. Liste os reportes pendentes: `python -m app.reportes listar <slug>`.
-2. Para **cada** reporte, abra a questão no `questoes.json`, leia as páginas de referência **no original** (como imagem, quando houver tabela, diagrama ou slide) e decida:
+2. Para **cada** reporte, abra a questão no `questoes.json`, leia as páginas de referência **no original** e decida. No PDF, leia o texto e a imagem de cada página, gerados com `python -m validador.ferramentas extrair <original>` e `python -m validador.ferramentas imagens <original>` (não abra o PDF direto na ferramenta Read); nos outros formatos, o `pagina-NNN.txt` da extração. As possibilidades:
    - **a questão está errada** (gabarito, alternativa, explicação ou versão corrigida): corrija mantendo o ID; se não houver como deixá-la inequívoca, remova-a (o ID não é reaproveitado);
    - **a questão é ambígua**: reescreva para ficar inequívoca ou remova;
    - **a questão está certa**: não mude nada e prepare uma explicação clara, com a página do original, para mostrar ao usuário.

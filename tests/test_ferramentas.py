@@ -220,3 +220,63 @@ def test_modelo_rodada_tira_a_ancora_dos_titulos(tmp_path):
     modelo = gerar_modelo_rodada(pasta, 1)
     assert "| Tópico principal | | |" in modelo
     assert "{#t01}" not in modelo
+
+
+def criar_pdf_com_texto(caminho, total_paginas: int) -> None:
+    documento = FPDF()
+    documento.set_font("Helvetica", size=12)
+    for numero in range(1, total_paginas + 1):
+        documento.add_page()
+        documento.cell(text=f"Pagina {numero}")
+    documento.output(str(caminho))
+
+
+def test_imagens_gera_uma_imagem_por_pagina_na_numeracao_do_validador(tmp_path, capsys):
+    caminho = tmp_path / "documento.pdf"
+    criar_pdf_com_texto(caminho, 3)
+    pasta_saida = tmp_path / "imagens"
+
+    assert ferramentas.main(["imagens", str(caminho), "--saida", str(pasta_saida)]) == 0
+    imagens = sorted(arquivo.name for arquivo in pasta_saida.glob("pagina-*.png"))
+    assert imagens == ["pagina-001.png", "pagina-002.png", "pagina-003.png"]
+    assert len(imagens) == contar_paginas(caminho)
+    with Image.open(pasta_saida / "pagina-001.png") as imagem:
+        assert imagem.width == round(210 / 25.4 * 130)
+    assert "3 página(s)" in capsys.readouterr().out
+
+
+def test_imagens_com_dpi_maior_geram_imagens_maiores(tmp_path):
+    caminho = tmp_path / "documento.pdf"
+    criar_pdf_com_texto(caminho, 1)
+    ferramentas.main(["imagens", str(caminho), "--saida", str(tmp_path / "padrao")])
+    ferramentas.main(["imagens", str(caminho), "--saida", str(tmp_path / "maior"), "--dpi", "200"])
+    with Image.open(tmp_path / "padrao" / "pagina-001.png") as padrao, Image.open(tmp_path / "maior" / "pagina-001.png") as maior:
+        assert maior.width > padrao.width
+
+
+def test_imagens_limpa_imagens_anteriores(tmp_path):
+    pasta_saida = tmp_path / "imagens"
+    pasta_saida.mkdir()
+    Image.new("RGB", (10, 10)).save(pasta_saida / "pagina-099.png")
+    caminho = tmp_path / "documento.pdf"
+    criar_pdf_com_texto(caminho, 1)
+    ferramentas.main(["imagens", str(caminho), "--saida", str(pasta_saida)])
+    assert [arquivo.name for arquivo in pasta_saida.glob("pagina-*.png")] == ["pagina-001.png"]
+
+
+def test_imagens_separa_materiais_diferentes_na_pasta_temporaria(tmp_path, monkeypatch):
+    monkeypatch.setattr(ferramentas.tempfile, "gettempdir", lambda: str(tmp_path / "temporaria"))
+    for slug in ("material-um", "material-dois"):
+        (tmp_path / slug).mkdir()
+        criar_pdf_com_texto(tmp_path / slug / "original.pdf", 1)
+        ferramentas.main(["imagens", str(tmp_path / slug / "original.pdf")])
+    pasta_grava = tmp_path / "temporaria" / "grava"
+    assert (pasta_grava / "imagens-material-um-original" / "pagina-001.png").is_file()
+    assert (pasta_grava / "imagens-material-dois-original" / "pagina-001.png").is_file()
+
+
+def test_imagens_recusa_o_que_nao_e_pdf(tmp_path, capsys):
+    caminho = tmp_path / "texto.txt"
+    caminho.write_text("Texto.", encoding="utf-8")
+    assert ferramentas.main(["imagens", str(caminho), "--saida", str(tmp_path / "imagens")]) == 1
+    assert "exporte PPTX e DOCX para PDF" in capsys.readouterr().out

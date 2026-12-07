@@ -9,7 +9,8 @@ from datetime import date
 from pathlib import Path
 
 from validador.extracao import extrair_paginas
-from validador.paginas import contar_paginas
+from validador.imagens import DPI_PADRAO, renderizar_paginas_pdf
+from validador.paginas import FormatoNaoSuportado, contar_paginas
 from validador.questoes import validar_arquivo_questoes
 from validador.verificacao import ARQUIVOS_COM_HASH, calcular_hash
 
@@ -119,6 +120,19 @@ def _comando_extrair(opcoes) -> int:
     return 0
 
 
+def _comando_imagens(opcoes) -> int:
+    arquivo = opcoes.arquivo
+    # Todo material tem um original.pdf: o nome da pasta evita misturar imagens de materiais diferentes.
+    pasta_saida = opcoes.saida or pasta_temporaria_do_projeto() / f"imagens-{arquivo.resolve().parent.name}-{arquivo.stem}"
+    try:
+        caminhos_imagens = renderizar_paginas_pdf(arquivo, pasta_saida, opcoes.dpi)
+    except FormatoNaoSuportado as erro:
+        print(f"[ERRO] {erro}")
+        return 1
+    print(f"{len(caminhos_imagens)} página(s) em {pasta_saida} (pagina-001.png a pagina-{len(caminhos_imagens):03d}.png)")
+    return 0
+
+
 def _comando_hashes(opcoes) -> int:
     for nome_arquivo in ARQUIVOS_COM_HASH:
         print(f"- Hash SHA-256 do {nome_arquivo}: `{calcular_hash(opcoes.pasta_material / nome_arquivo)}`")
@@ -177,6 +191,12 @@ def main(argumentos: list[str] | None = None) -> int:
     comando.add_argument("arquivo", type=Path)
     comando.add_argument("--saida", type=Path, help="pasta de saída (padrão: pasta temporária do sistema)")
     comando.set_defaults(executar=_comando_extrair)
+
+    comando = subcomandos.add_parser("imagens", help="grava a imagem de cada página do PDF em pagina-NNN.png")
+    comando.add_argument("arquivo", type=Path)
+    comando.add_argument("--saida", type=Path, help="pasta de saída (padrão: pasta temporária do sistema)")
+    comando.add_argument("--dpi", type=int, default=DPI_PADRAO, help=f"resolução (padrão: {DPI_PADRAO}; use 200 para letras pequenas)")
+    comando.set_defaults(executar=_comando_imagens)
 
     comando = subcomandos.add_parser("hashes", help="mostra o SHA-256 do questoes.json e do resumo.md")
     comando.add_argument("pasta_material", type=Path)
