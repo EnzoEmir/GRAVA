@@ -58,3 +58,19 @@ def test_todos_sem_materiais(pastas_base, capsys):
 def test_sem_argumentos_mostra_erro_de_uso():
     with pytest.raises(SystemExit):
         cli.main([])
+
+
+def test_antes_da_verificacao_ignora_o_verificacao_md(tmp_path, capsys):
+    pasta = criar_pasta_material(tmp_path)
+    (pasta / "verificacao.md").unlink()
+    assert cli.main([str(pasta)]) == 1
+    assert cli.main([str(pasta), "--antes-da-verificacao"]) == 0
+    assert "não foi conferida" in capsys.readouterr().out
+
+
+def test_antes_da_verificacao_continua_conferindo_o_formato(tmp_path, capsys):
+    pasta = criar_pasta_material(tmp_path)
+    (pasta / "verificacao.md").unlink()
+    (pasta / "cobertura.md").unlink()
+    assert cli.main([str(pasta), "--antes-da-verificacao"]) == 1
+    assert "cobertura.md não encontrado" in capsys.readouterr().out

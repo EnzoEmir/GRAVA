@@ -14,7 +14,9 @@ from validador.questoes import validar_arquivo_questoes
 from validador.verificacao import ARQUIVOS_COM_HASH, calcular_hash
 
 CAMPOS_DO_GABARITO = {"correta", "resposta_correta", "explicacao", "versao_corrigida"}
-PADRAO_TITULO_SECAO_RESUMO = re.compile(r"^#{2,3}\s+(.+?)\s*$", re.MULTILINE)
+RESPOSTAS_VERDADEIRO = {"v", "verdadeiro", "true"}
+RESPOSTAS_FALSO = {"f", "falso", "false"}
+PADRAO_TITULO_SECAO_RESUMO = re.compile(r"^#{2,3}\s+(.+?)\s*(?:\{#[^}]*\})?\s*$", re.MULTILINE)
 
 
 def pasta_temporaria_do_projeto() -> Path:
@@ -41,6 +43,29 @@ def _remover_campos_do_gabarito(valor):
     if isinstance(valor, list):
         return [_remover_campos_do_gabarito(item) for item in valor]
     return valor
+
+
+def comparar_respostas_cegas(dados_questoes: dict, respostas_cegas: dict) -> list[dict]:
+    """Compara as respostas dadas às cegas pelo verificador com o gabarito, questão por questão."""
+    comparacao = []
+    for questao in dados_questoes["questoes"]:
+        resposta = respostas_cegas.get(questao["id"])
+        if questao["tipo"] == "multipla_escolha":
+            gabarito = next(alternativa["id"] for alternativa in questao["alternativas"] if alternativa["correta"])
+            resposta_normalizada = str(resposta).strip().lower() if resposta is not None else None
+        else:
+            gabarito = "V" if questao["resposta_correta"] else "F"
+            texto_resposta = str(resposta).strip().lower() if resposta is not None else ""
+            resposta_normalizada = "V" if texto_resposta in RESPOSTAS_VERDADEIRO else "F" if texto_resposta in RESPOSTAS_FALSO else None
+        comparacao.append(
+            {
+                "questao_id": questao["id"],
+                "resposta_cega": resposta_normalizada,
+                "gabarito": gabarito,
+                "bateu": resposta_normalizada == gabarito,
+            }
+        )
+    return comparacao
 
 
 def gerar_modelo_rodada(pasta_material: Path, numero_rodada: int) -> str:
@@ -116,6 +141,22 @@ def _comando_questoes_cegas(opcoes) -> int:
     return 0
 
 
+def _comando_comparar_respostas(opcoes) -> int:
+    dados = json.loads((opcoes.pasta_material / "questoes.json").read_text(encoding="utf-8"))
+    respostas_cegas = json.loads(opcoes.arquivo_respostas.read_text(encoding="utf-8"))
+    comparacao = comparar_respostas_cegas(dados, respostas_cegas)
+    print("| Questão | Resposta às cegas | Gabarito | Bateu |")
+    print("|---|---|---|---|")
+    for item in comparacao:
+        resposta = item["resposta_cega"] or "(sem resposta)"
+        print(f"| {item['questao_id']} | {resposta} | {item['gabarito']} | {'sim' if item['bateu'] else 'não'} |")
+    divergentes = [item["questao_id"] for item in comparacao if not item["bateu"]]
+    print(f"\n{len(comparacao) - len(divergentes)} de {len(comparacao)} bateram com o gabarito.")
+    if divergentes:
+        print(f"Divergentes (precisam de revisão): {', '.join(divergentes)}")
+    return 0
+
+
 def _comando_modelo_rodada(opcoes) -> int:
     print(gerar_modelo_rodada(opcoes.pasta_material, opcoes.rodada))
     return 0
@@ -145,6 +186,13 @@ def main(argumentos: list[str] | None = None) -> int:
     comando.add_argument("pasta_material", type=Path)
     comando.add_argument("--saida", type=Path, help="arquivo de saída (padrão: pasta temporária do sistema)")
     comando.set_defaults(executar=_comando_questoes_cegas)
+
+    comando = subcomandos.add_parser(
+        "comparar-respostas", help="compara as respostas às cegas do verificador com o gabarito"
+    )
+    comando.add_argument("pasta_material", type=Path)
+    comando.add_argument("arquivo_respostas", type=Path, help='JSON: {"<id>": "b", "<id>": "V", ...}')
+    comando.set_defaults(executar=_comando_comparar_respostas)
 
     comando = subcomandos.add_parser("modelo-rodada", help="mostra o esqueleto de uma rodada do verificacao.md")
     comando.add_argument("pasta_material", type=Path)

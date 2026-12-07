@@ -7,7 +7,12 @@ from pptx.util import Inches
 
 from tests.fabrica_materiais import criar_pasta_material, criar_pdf_em_branco
 from validador import ferramentas
-from validador.ferramentas import CAMPOS_DO_GABARITO, gerar_modelo_rodada, gerar_questoes_cegas
+from validador.ferramentas import (
+    CAMPOS_DO_GABARITO,
+    comparar_respostas_cegas,
+    gerar_modelo_rodada,
+    gerar_questoes_cegas,
+)
 from validador.material import validar_material
 from validador.paginas import contar_paginas
 from validador.verificacao import calcular_hash
@@ -175,3 +180,43 @@ def test_extrair_limpa_paginas_de_extracao_anterior(tmp_path):
     caminho.write_text("# Curto", encoding="utf-8")
     ferramentas.main(["extrair", str(caminho), "--saida", str(pasta_saida)])
     assert [arquivo.name for arquivo in pasta_saida.glob("pagina-*.txt")] == ["pagina-001.txt"]
+
+
+def test_comparar_respostas_aceita_formatos_e_aponta_divergencias(tmp_path, capsys):
+    pasta = criar_pasta_material(tmp_path)
+    respostas = {f"material-teste-q{numero:03d}": "a" for numero in range(1, 8)}
+    respostas["material-teste-q002"] = "C"
+    respostas.update({"material-teste-q008": "falso", "material-teste-q009": "V"})
+    caminho_respostas = tmp_path / "respostas.json"
+    caminho_respostas.write_text(json.dumps(respostas), encoding="utf-8")
+
+    assert ferramentas.main(["comparar-respostas", str(pasta), str(caminho_respostas)]) == 0
+    saida = capsys.readouterr().out
+    assert "| material-teste-q001 | a | a | sim |" in saida
+    assert "| material-teste-q002 | c | a | não |" in saida
+    assert "| material-teste-q008 | F | F | sim |" in saida
+    assert "| material-teste-q009 | V | V | sim |" in saida
+    assert "| material-teste-q010 | (sem resposta) | F | não |" in saida
+    assert "8 de 10 bateram" in saida
+    assert "Divergentes (precisam de revisão): material-teste-q002, material-teste-q010" in saida
+
+
+def test_comparar_respostas_cegas_trata_booleanos_e_texto(tmp_path):
+    dados = ler_questoes(criar_pasta_material(tmp_path))
+    resultado = comparar_respostas_cegas(dados, {"material-teste-q008": True, "material-teste-q009": "verdadeiro"})
+    por_id = {item["questao_id"]: item for item in resultado}
+    assert por_id["material-teste-q008"]["bateu"] is False
+    assert por_id["material-teste-q009"]["bateu"] is True
+    assert por_id["material-teste-q001"]["resposta_cega"] is None
+
+
+def test_modelo_rodada_tira_a_ancora_dos_titulos(tmp_path):
+    pasta = criar_pasta_material(tmp_path)
+    caminho_resumo = pasta / "resumo.md"
+    caminho_resumo.write_text(
+        caminho_resumo.read_text(encoding="utf-8").replace("## Tópico principal", "## Tópico principal {#t01}"),
+        encoding="utf-8",
+    )
+    modelo = gerar_modelo_rodada(pasta, 1)
+    assert "| Tópico principal | | |" in modelo
+    assert "{#t01}" not in modelo

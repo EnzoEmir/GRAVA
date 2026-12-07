@@ -9,7 +9,9 @@ from validador.resumo import validar_resumo
 from validador.verificacao import validar_verificacao
 
 
-def validar_material(pasta_material: Path) -> tuple[ArquivoQuestoes | None, ResultadoValidacao]:
+def validar_material(
+    pasta_material: Path, exigir_verificacao: bool = True
+) -> tuple[ArquivoQuestoes | None, ResultadoValidacao]:
     """Valida a pasta inteira de um material; devolve o conteúdo carregado só se não houver erros."""
     resultado = ResultadoValidacao()
     if not pasta_material.is_dir():
@@ -26,9 +28,10 @@ def validar_material(pasta_material: Path) -> tuple[ArquivoQuestoes | None, Resu
         resultado.incorporar(
             validar_cobertura(pasta_material / "cobertura.md", material.total_paginas, arquivo_questoes.topicos)
         )
-        resultado.incorporar(
-            validar_verificacao(pasta_material, [questao.id for questao in arquivo_questoes.questoes])
-        )
+        if exigir_verificacao:
+            resultado.incorporar(
+                validar_verificacao(pasta_material, [questao.id for questao in arquivo_questoes.questoes])
+            )
 
     return (arquivo_questoes if resultado.valido else None), resultado
 
