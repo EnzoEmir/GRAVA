@@ -14,14 +14,14 @@ PORTA_PADRAO = 8765
 def main() -> None:
     analisador = argparse.ArgumentParser(prog="python -m app", description="Inicia o app de estudo do GRAVA.")
     analisador.add_argument("--porta", type=int, default=PORTA_PADRAO)
-    analisador.add_argument("--abrir-navegador", action="store_true", help="abre o app no navegador padrão")
+    analisador.add_argument("--sem-navegador", action="store_true", help="não abre o navegador ao iniciar")
     opcoes = analisador.parse_args()
 
     url = f"http://{ENDERECO}:{opcoes.porta}"
     app = criar_app()
-    if opcoes.abrir_navegador:
+    if not opcoes.sem_navegador:
         threading.Timer(1.5, webbrowser.open, args=(url,)).start()
-    print(f"GRAVA rodando em {url}  (Ctrl+C para encerrar)")
+    print(f"GRAVA rodando em {url}  (Ctrl+C para encerrar)", flush=True)
     uvicorn.run(app, host=ENDERECO, port=opcoes.porta, log_level="warning")
 
 
