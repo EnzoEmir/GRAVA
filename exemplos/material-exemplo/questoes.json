@@ -1,0 +1,224 @@
+{
+  "versao_schema": 1,
+  "material": {
+    "id": "material-exemplo",
+    "titulo": "Compostagem doméstica: como transformar restos orgânicos em adubo",
+    "arquivo_original": "original.pdf",
+    "idioma_original": "pt",
+    "total_paginas": 4,
+    "processado_em": "2026-12-06"
+  },
+  "topicos": [
+    { "id": "t01", "nome": "O que é compostagem e para que serve o composto", "importancia": "alta", "paginas": [2] },
+    { "id": "t02", "nome": "Compostagem doméstica e aterros", "importancia": "baixa", "paginas": [2] },
+    { "id": "t03", "nome": "Materiais verdes e marrons", "importancia": "alta", "paginas": [2] },
+    { "id": "t04", "nome": "Proporção da mistura", "importancia": "media", "paginas": [2] },
+    { "id": "t05", "nome": "O que não colocar na composteira doméstica", "importancia": "media", "paginas": [2] },
+    { "id": "t06", "nome": "Fases da compostagem", "importancia": "alta", "paginas": [3] },
+    { "id": "t07", "nome": "Composto maduro", "importancia": "media", "paginas": [3] },
+    { "id": "t08", "nome": "Umidade e aeração", "importancia": "alta", "paginas": [4] },
+    { "id": "t09", "nome": "Problemas comuns e soluções", "importancia": "media", "paginas": [4] }
+  ],
+  "questoes": [
+    {
+      "id": "material-exemplo-q001",
+      "tipo": "multipla_escolha",
+      "topico_id": "t01",
+      "paginas_referencia": [2],
+      "enunciado": "Uma pessoa diz que fazer compostagem em casa \"só serve para diminuir o lixo\". Segundo o texto, que benefício o composto traz diretamente ao solo?",
+      "alternativas": [
+        { "id": "a", "texto": "Dispensa a rega das plantas, porque o composto guarda toda a água de que elas precisam.", "correta": false, "explicacao": "Está errada porque exagera o efeito: o texto diz que o composto aumenta a retenção de água do solo, não que elimina a necessidade de regar." },
+        { "id": "b", "texto": "Libera metano no solo, que funciona como adubo para as plantas.", "correta": false, "explicacao": "Está errada porque o metano aparece no texto ligado aos aterros, onde os restos se decompõem sem oxigênio, e é descrito como gás de efeito estufa, não como adubo." },
+        { "id": "c", "texto": "Aumenta a retenção de água do solo e fornece nutrientes às plantas.", "correta": true, "explicacao": "Está correta porque são exatamente os dois benefícios do composto citados no texto: o solo passa a reter mais água e as plantas recebem nutrientes." },
+        { "id": "d", "texto": "Esteriliza o solo, eliminando os microrganismos que existem nele.", "correta": false, "explicacao": "Está errada porque o texto não fala em esterilizar o solo. O que é eliminado na fase termofílica são sementes de plantas daninhas e patógenos dentro da pilha, e a própria compostagem depende de microrganismos." }
+      ]
+    },
+    {
+      "id": "material-exemplo-q002",
+      "tipo": "verdadeiro_falso",
+      "topico_id": "t01",
+      "paginas_referencia": [2],
+      "afirmacao": "A compostagem é feita apenas por bactérias; fungos e minhocas não participam do processo.",
+      "resposta_correta": false,
+      "explicacao": "É falsa porque o texto diz que a decomposição é feita por microrganismos (bactérias e fungos) e também por pequenos animais, como minhocas.",
+      "versao_corrigida": "A compostagem é feita por microrganismos, como bactérias e fungos, e também por pequenos animais, como minhocas."
+    },
+    {
+      "id": "material-exemplo-q003",
+      "tipo": "multipla_escolha",
+      "topico_id": "t03",
+      "paginas_referencia": [2],
+      "enunciado": "Para montar uma composteira, você tem borra de café, folhas secas, grama recém-cortada e papelão picado. Quais desses materiais são \"marrons\", ricos em carbono?",
+      "alternativas": [
+        { "id": "a", "texto": "Borra de café e grama recém-cortada.", "correta": false, "explicacao": "Está errada porque esses dois são materiais verdes, ricos em nitrogênio, segundo a tabela do texto." },
+        { "id": "b", "texto": "Borra de café e folhas secas.", "correta": false, "explicacao": "Está errada porque mistura um verde com um marrom: as folhas secas são marrons, mas a borra de café é verde (rica em nitrogênio), mesmo sendo escura." },
+        { "id": "c", "texto": "Grama recém-cortada e papelão picado.", "correta": false, "explicacao": "Está errada porque a grama recém-cortada é verde (rica em nitrogênio); só o papelão picado é marrom." },
+        { "id": "d", "texto": "Folhas secas e papelão picado.", "correta": true, "explicacao": "Está correta porque folhas secas e papelão picado aparecem no texto como exemplos de marrons, materiais secos e ricos em carbono." }
+      ]
+    },
+    {
+      "id": "material-exemplo-q004",
+      "tipo": "multipla_escolha",
+      "topico_id": "t03",
+      "paginas_referencia": [2],
+      "enunciado": "Por que a mistura da composteira precisa combinar materiais verdes e marrons, em vez de usar só um dos grupos?",
+      "alternativas": [
+        { "id": "a", "texto": "Porque os microrganismos precisam de carbono como fonte de energia e de nitrogênio para formar proteínas.", "correta": true, "explicacao": "Está correta porque o texto explica que o carbono (dos marrons) é a fonte de energia dos microrganismos e o nitrogênio (dos verdes) é usado para formar proteínas; por isso os dois grupos são combinados." },
+        { "id": "b", "texto": "Porque os marrons fornecem o nitrogênio e os verdes fornecem o carbono de que os microrganismos precisam.", "correta": false, "explicacao": "Está errada porque inverte os grupos: os verdes são ricos em nitrogênio e os marrons são ricos em carbono." },
+        { "id": "c", "texto": "Porque o carbono é usado para formar proteínas e o nitrogênio é a fonte de energia dos microrganismos.", "correta": false, "explicacao": "Está errada porque inverte as funções: segundo o texto, o carbono é a fonte de energia e o nitrogênio é usado para formar proteínas." },
+        { "id": "d", "texto": "Porque os verdes só dão volume à pilha e os marrons fazem toda a decomposição.", "correta": false, "explicacao": "Está errada porque os dois grupos têm papel na alimentação dos microrganismos: os verdes fornecem nitrogênio e os marrons, carbono. Quem decompõe são os microrganismos e os pequenos animais." }
+      ]
+    },
+    {
+      "id": "material-exemplo-q005",
+      "tipo": "verdadeiro_falso",
+      "topico_id": "t03",
+      "paginas_referencia": [2],
+      "afirmacao": "Os materiais verdes são úmidos e se decompõem mais rápido do que os marrons, que são secos.",
+      "resposta_correta": true,
+      "explicacao": "É verdadeira porque a tabela do texto descreve os verdes como úmidos e de decomposição rápida, e os marrons como secos e de decomposição lenta."
+    },
+    {
+      "id": "material-exemplo-q006",
+      "tipo": "multipla_escolha",
+      "topico_id": "t04",
+      "paginas_referencia": [2],
+      "enunciado": "Uma composteira está muito úmida e com cheiro de amônia. Pelo que o texto diz sobre a proporção da mistura, qual é a causa mais provável?",
+      "alternativas": [
+        { "id": "a", "texto": "Excesso de marrons em relação aos verdes.", "correta": false, "explicacao": "Está errada porque, segundo o texto, o excesso de marrons deixa a decomposição muito lenta; não causa umidade nem cheiro de amônia." },
+        { "id": "b", "texto": "Falta de materiais verdes na mistura.", "correta": false, "explicacao": "Está errada porque é o contrário: umidade e cheiro de amônia são sinais de excesso de verdes, não de falta." },
+        { "id": "c", "texto": "Excesso de verdes em relação aos marrons.", "correta": true, "explicacao": "Está correta porque o texto diz que o excesso de verdes deixa a pilha úmida e com cheiro de amônia." },
+        { "id": "d", "texto": "Falta de umidade, que deixa a pilha fria e parada.", "correta": false, "explicacao": "Está errada porque a situação descreve uma pilha muito úmida; pilha fria e sem mudanças é outro problema, ligado à falta de umidade ou de verdes." }
+      ]
+    },
+    {
+      "id": "material-exemplo-q007",
+      "tipo": "verdadeiro_falso",
+      "topico_id": "t04",
+      "paginas_referencia": [2],
+      "afirmacao": "A regra prática do texto é usar uma parte de marrons para cada duas a três partes de verdes, em volume.",
+      "resposta_correta": false,
+      "explicacao": "É falsa porque inverte a proporção: a regra do texto é usar de duas a três partes de marrons para cada parte de verdes.",
+      "versao_corrigida": "A regra prática do texto é usar de duas a três partes de marrons para cada parte de verdes, em volume."
+    },
+    {
+      "id": "material-exemplo-q008",
+      "tipo": "multipla_escolha",
+      "topico_id": "t05",
+      "paginas_referencia": [2],
+      "enunciado": "Qual destes restos o texto recomenda não colocar na composteira doméstica, e pelo motivo correto?",
+      "alternativas": [
+        { "id": "a", "texto": "Borra de café, porque é escura e se decompõe devagar.", "correta": false, "explicacao": "Está errada porque a borra de café aparece no texto como material verde recomendado; os verdes se decompõem rápido." },
+        { "id": "b", "texto": "Restos de carne, porque atraem animais e causam mau cheiro.", "correta": true, "explicacao": "Está correta porque o texto lista carnes, laticínios, óleos e gorduras entre o que não deve ir para a composteira doméstica, justamente porque atraem animais e causam mau cheiro." },
+        { "id": "c", "texto": "Papelão picado, porque não se decompõe.", "correta": false, "explicacao": "Está errada porque o papelão picado é um material marrom recomendado; ele se decompõe, só que devagar." },
+        { "id": "d", "texto": "Cascas de frutas, porque atraem mosquinhas.", "correta": false, "explicacao": "Está errada porque restos de frutas são materiais verdes recomendados. Para evitar mosquinhas, o texto manda cobrir os restos com uma camada de marrons, não deixar de compostá-los." }
+      ]
+    },
+    {
+      "id": "material-exemplo-q009",
+      "tipo": "multipla_escolha",
+      "topico_id": "t06",
+      "paginas_referencia": [3],
+      "enunciado": "Uma pilha montada há poucos dias vem esquentando, e hoje o termômetro marca 60 °C. Em que fase ela está e o que acontece nessa fase?",
+      "alternativas": [
+        { "id": "a", "texto": "Mesofílica: os microrganismos começam a consumir os açúcares.", "correta": false, "explicacao": "Está errada porque a fase mesofílica vai só até 45 °C; a 60 °C a pilha já passou dela." },
+        { "id": "b", "texto": "Resfriamento: fungos decompõem os materiais mais duros.", "correta": false, "explicacao": "Está errada porque no resfriamento a temperatura está caindo, e a pilha da situação vem esquentando." },
+        { "id": "c", "texto": "Termofílica: são eliminadas sementes de plantas daninhas e patógenos.", "correta": true, "explicacao": "Está correta porque a fase termofílica vai de 45 a 65 °C, a pilha ainda está esquentando, e é nessa fase que sementes de plantas daninhas e patógenos são eliminados." },
+        { "id": "d", "texto": "Maturação: o composto se estabiliza.", "correta": false, "explicacao": "Está errada porque a maturação acontece em temperatura ambiente, não a 60 °C." }
+      ]
+    },
+    {
+      "id": "material-exemplo-q010",
+      "tipo": "multipla_escolha",
+      "topico_id": "t06",
+      "paginas_referencia": [3],
+      "enunciado": "Por que a temperatura da pilha sobe no início da compostagem?",
+      "alternativas": [
+        { "id": "a", "texto": "Porque a falta de oxigênio dentro da pilha gera calor.", "correta": false, "explicacao": "Está errada porque o texto liga a falta de oxigênio ao cheiro de ovo podre, não ao aquecimento; o calor vem da atividade dos microrganismos." },
+        { "id": "b", "texto": "Porque a amônia liberada pelos materiais verdes aquece a mistura.", "correta": false, "explicacao": "Está errada porque o cheiro de amônia é sinal de excesso de verdes, não a causa do aquecimento; o texto atribui o calor aos microrganismos." },
+        { "id": "c", "texto": "Porque os materiais marrons, por serem secos, acumulam o calor do ambiente.", "correta": false, "explicacao": "Está errada porque o texto não atribui o aquecimento aos marrons nem ao calor do ambiente; diz que o calor é liberado pelos microrganismos ao decompor a matéria orgânica." },
+        { "id": "d", "texto": "Porque os microrganismos liberam calor ao decompor a matéria orgânica.", "correta": true, "explicacao": "Está correta porque é a explicação dada no texto: a temperatura sobe porque os microrganismos liberam calor enquanto decompõem a matéria orgânica." }
+      ]
+    },
+    {
+      "id": "material-exemplo-q011",
+      "tipo": "verdadeiro_falso",
+      "topico_id": "t06",
+      "paginas_referencia": [3],
+      "afirmacao": "A temperatura da pilha cai quando o material mais fácil de decompor acaba e a atividade dos microrganismos diminui.",
+      "resposta_correta": true,
+      "explicacao": "É verdadeira porque o texto diz que, quando o material mais fácil de decompor acaba, a atividade diminui e a temperatura cai."
+    },
+    {
+      "id": "material-exemplo-q012",
+      "tipo": "verdadeiro_falso",
+      "topico_id": "t06",
+      "paginas_referencia": [3],
+      "afirmacao": "As fases da compostagem acontecem nesta ordem: mesofílica, resfriamento, termofílica e maturação.",
+      "resposta_correta": false,
+      "explicacao": "É falsa porque troca a posição do resfriamento e da fase termofílica: a pilha primeiro esquenta (termofílica) e só depois esfria.",
+      "versao_corrigida": "As fases da compostagem acontecem nesta ordem: mesofílica, termofílica, resfriamento e maturação."
+    },
+    {
+      "id": "material-exemplo-q013",
+      "tipo": "multipla_escolha",
+      "topico_id": "t07",
+      "paginas_referencia": [3],
+      "enunciado": "Você quer saber se o composto já pode ser usado nas plantas. Qual destes sinais indica composto maduro?",
+      "alternativas": [
+        { "id": "a", "texto": "A pilha continua quente, acima de 45 °C.", "correta": false, "explicacao": "Está errada porque a maturação, fase em que o composto se estabiliza, acontece em temperatura ambiente; uma pilha ainda quente, acima de 45 °C, ainda não chegou a essa fase." },
+        { "id": "b", "texto": "Está escuro, solto, com cheiro de terra, e não dá para reconhecer os restos originais.", "correta": true, "explicacao": "Está correta porque são as características de composto maduro descritas no texto: escuro, solto, com cheiro de terra e sem materiais originais reconhecíveis." },
+        { "id": "c", "texto": "Tem cheiro forte de amônia.", "correta": false, "explicacao": "Está errada porque cheiro de amônia é sinal de excesso de verdes; composto maduro tem cheiro de terra." },
+        { "id": "d", "texto": "Ainda dá para ver bem as cascas e folhas que foram colocadas.", "correta": false, "explicacao": "Está errada porque, no composto maduro, os materiais originais não podem mais ser reconhecidos. Usá-lo antes disso pode prejudicar as plantas." }
+      ]
+    },
+    {
+      "id": "material-exemplo-q014",
+      "tipo": "multipla_escolha",
+      "topico_id": "t08",
+      "paginas_referencia": [4],
+      "enunciado": "Ao apertar um punhado da mistura, escorre bastante água. O que isso indica, segundo o texto?",
+      "alternativas": [
+        { "id": "a", "texto": "A mistura está encharcada, e por isso falta ar entre as partículas.", "correta": true, "explicacao": "Está correta porque o ponto certo é o de uma esponja espremida; se escorre bastante água, a mistura está encharcada, e o texto diz que, encharcada, falta ar entre as partículas." },
+        { "id": "b", "texto": "A mistura está no ponto ideal, úmida como uma esponja espremida.", "correta": false, "explicacao": "Está errada porque uma esponja espremida está úmida, mas não escorre bastante água; isso indica excesso de água." },
+        { "id": "c", "texto": "A mistura está seca demais, e os microrganismos param de trabalhar.", "correta": false, "explicacao": "Está errada porque descreve o problema oposto: escorrer água indica excesso de umidade, não falta." },
+        { "id": "d", "texto": "A mistura está encharcada, o que acelera a decomposição.", "correta": false, "explicacao": "Está errada porque o texto não diz que o excesso de água acelera a decomposição; diz que, encharcada, falta ar, e sem oxigênio surgem problemas como o cheiro de ovo podre." }
+      ]
+    },
+    {
+      "id": "material-exemplo-q015",
+      "tipo": "multipla_escolha",
+      "topico_id": "t08",
+      "paginas_referencia": [4],
+      "enunciado": "Por que o texto recomenda revirar a pilha periodicamente?",
+      "alternativas": [
+        { "id": "a", "texto": "Para liberar o metano acumulado dentro da pilha.", "correta": false, "explicacao": "Está errada porque o texto fala de metano ao tratar dos aterros, não como motivo para revirar a composteira." },
+        { "id": "b", "texto": "Para esfriar a pilha e passar logo para a maturação.", "correta": false, "explicacao": "Está errada porque o texto não indica revirar para esfriar a pilha; a temperatura cai quando o material mais fácil de decompor acaba." },
+        { "id": "c", "texto": "Para secar completamente a mistura e evitar qualquer umidade.", "correta": false, "explicacao": "Está errada porque a mistura deve continuar úmida, como uma esponja espremida; seca demais, os microrganismos param de trabalhar." },
+        { "id": "d", "texto": "Para levar oxigênio ao interior, porque os microrganismos da compostagem precisam dele.", "correta": true, "explicacao": "Está correta porque o texto explica que os microrganismos da compostagem precisam de oxigênio e que revirar a pilha leva ar para o interior dela." }
+      ]
+    },
+    {
+      "id": "material-exemplo-q016",
+      "tipo": "verdadeiro_falso",
+      "topico_id": "t08",
+      "paginas_referencia": [4],
+      "afirmacao": "Quando falta oxigênio na pilha, outros microrganismos passam a dominar e surge cheiro de ovo podre.",
+      "resposta_correta": true,
+      "explicacao": "É verdadeira porque o texto diz que, sem oxigênio, outros microrganismos passam a dominar e produzem cheiro de ovo podre."
+    },
+    {
+      "id": "material-exemplo-q017",
+      "tipo": "multipla_escolha",
+      "topico_id": "t09",
+      "paginas_referencia": [4],
+      "enunciado": "Uma pilha está fria e não muda há semanas. Qual é a correção indicada no texto?",
+      "alternativas": [
+        { "id": "a", "texto": "Acrescentar marrons.", "correta": false, "explicacao": "Está errada porque acrescentar marrons é a correção para cheiro de amônia (excesso de verdes); a pilha fria e parada indica falta de umidade ou de verdes." },
+        { "id": "b", "texto": "Umedecer a pilha e acrescentar verdes.", "correta": true, "explicacao": "Está correta porque o texto diz que pilha fria e sem mudanças indica falta de umidade ou de verdes, e a solução é umedecer e acrescentar verdes." },
+        { "id": "c", "texto": "Revirar a pilha e acrescentar marrons.", "correta": false, "explicacao": "Está errada porque essa é a correção para cheiro de ovo podre (falta de oxigênio ou excesso de água), não para pilha fria e parada." },
+        { "id": "d", "texto": "Cobrir os restos com marrons e retirar os itens proibidos.", "correta": false, "explicacao": "Está errada porque essa é a correção para mosquinhas e animais, não para pilha fria e parada." }
+      ]
+    }
+  ]
+}

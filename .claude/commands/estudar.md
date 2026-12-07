@@ -22,7 +22,9 @@ Se `$ARGUMENTS` estiver vazio ou o arquivo não existir, liste o que há em `ent
 
 ## Passo 2: leitura completa e `cobertura.md`
 
-1. Leia o documento **inteiro, página por página**, em blocos (no PDF, use a ferramenta Read com o parâmetro de páginas, respeitando o limite por leitura). Não pule páginas e não leia por amostragem.
+1. Leia o documento **inteiro, página por página**. Não pule páginas e não leia por amostragem. No PDF, use a ferramenta Read:
+   - PDF pequeno (até 10 páginas): leia o arquivo inteiro de uma vez, **sem** o parâmetro de páginas; as páginas vêm como texto e como imagem;
+   - PDF maior: leia em blocos com o parâmetro de páginas, respeitando o limite por leitura. Esse modo precisa do `pdftoppm` (pacote poppler) instalado; se a ferramenta disser que ele falta, **pare e avise o usuário** (instalação no README) em vez de ler só o texto extraído.
 2. Em slides e em páginas com tabelas, diagramas, gráficos ou figuras, **olhe a página como imagem** e considere o conteúdo visual, não só o texto. Para PPTX, DOCX, TXT e MD, leia os arquivos `pagina-NNN.txt` da extração.
 3. Escreva `materiais/<slug>/cobertura.md` neste formato (o validador lê estas duas tabelas):
 

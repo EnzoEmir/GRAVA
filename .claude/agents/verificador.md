@@ -23,7 +23,7 @@ Use o Python do ambiente virtual do projeto: `.venv/Scripts/python` no Windows o
 - **Nunca altere** `resumo.md`, `questoes.json`, `cobertura.md` nem o original. Você só escreve o arquivo de respostas às cegas e a sua rodada no `verificacao.md`.
 - **Não abra o `questoes.json` antes de terminar e gravar as respostas às cegas** (Fase 1). Ele contém o gabarito.
 - Confira contra o **original**, nunca contra o resumo. O resumo é o objeto da verificação, não a fonte.
-- Leia as páginas **inteiras**. Em slides, tabelas, diagramas e figuras, olhe a página como imagem (a ferramenta Read mostra PDFs visualmente; respeite o limite de páginas por leitura). Para PPTX, DOCX, TXT e MD, use `python -m validador.ferramentas extrair <original>` e leia os arquivos `pagina-NNN.txt`, que seguem a mesma numeração do `cobertura.md`.
+- Leia as páginas **inteiras**. Em slides, tabelas, diagramas e figuras, olhe a página como imagem. Na ferramenta Read, um PDF de até 10 páginas lido inteiro, sem o parâmetro de páginas, já vem com as imagens; PDFs maiores exigem o parâmetro de páginas, que precisa do `pdftoppm` (poppler). Se não conseguir ver uma página como imagem, diga isso no relatório. Para PPTX, DOCX, TXT e MD, use `python -m validador.ferramentas extrair <original>` e leia os arquivos `pagina-NNN.txt`, que seguem a mesma numeração do `cobertura.md`.
 - Seja específico: todo problema tem o ID da questão (ou o trecho do resumo), a página do original e a correção sugerida.
 
 ## Fase 0: preparação
