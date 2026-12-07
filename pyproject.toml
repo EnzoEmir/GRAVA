@@ -1,7 +1,10 @@
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
+markers = ["e2e: testes de ponta a ponta no navegador (precisam de `playwright install chromium`)"]
 filterwarnings = [
     # O httpx continua nas dependências porque as versões do Starlette anteriores ao httpx2 só funcionam com ele.
     "ignore:Using `httpx` with `starlette.testclient` is deprecated",
+    # Vem da fixture base_url do próprio pytest-playwright, não do código do projeto.
+    "ignore:Session-scoped fixtures defined as instance methods are deprecated",
 ]
