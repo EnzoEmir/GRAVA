@@ -943,3 +943,108 @@ details > summary {
     flex-wrap: wrap;
   }
 }
+
+/* Estatísticas */
+.secao-estatisticas {
+  margin-top: 2.25rem;
+}
+
+.secao-estatisticas h2 {
+  margin: 0 0 0.4rem;
+  font-size: 1.25rem;
+}
+
+.secao-estatisticas .descricao-tela {
+  margin-bottom: 0.9rem;
+}
+
+.tabela-rolavel {
+  overflow-x: auto;
+  background: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+}
+
+.tabela-dados {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.tabela-dados th,
+.tabela-dados td {
+  padding: 0.6rem 0.8rem;
+  text-align: left;
+  border-bottom: 1px solid var(--cor-borda);
+  vertical-align: middle;
+}
+
+.tabela-dados thead th {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--cor-texto-suave);
+  background: var(--cor-superficie-elevada);
+}
+
+.tabela-dados tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.tabela-dados tbody th {
+  font-weight: 600;
+}
+
+.tabela-dados .etiqueta {
+  margin-left: 0.4rem;
+}
+
+.celula-percentual {
+  min-width: 11rem;
+  white-space: nowrap;
+}
+
+.valor-percentual {
+  display: inline-block;
+  min-width: 3.5rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.barra-percentual {
+  display: inline-block;
+  width: 6rem;
+  height: 0.5rem;
+  vertical-align: middle;
+  background: var(--cor-superficie-elevada);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.barra-preenchimento {
+  display: block;
+  height: 100%;
+  background: var(--cor-primaria);
+  border-radius: 0 4px 4px 0;
+}
+
+.celula-texto-questao {
+  max-width: 32rem;
+  font-weight: 500 !important;
+}
+
+.lista-reportes {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.lista-reportes p {
+  margin: 0.25rem 0;
+}
+
+.texto-reporte {
+  font-weight: 600;
+}

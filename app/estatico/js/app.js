@@ -1,3 +1,4 @@
+import { renderizarEstatisticas } from "./telas/estatisticas.js";
 import { renderizarMontagemSessao } from "./telas/estudar.js";
 import { renderizarMateriais } from "./telas/materiais.js";
 import { renderizarResultado } from "./telas/resultado.js";
@@ -18,6 +19,7 @@ const rotas = [
     nome: "estudar",
     renderizar: (conteudo, [sessaoId]) => renderizarResultado(conteudo, sessaoId),
   },
+  { padrao: /^\/estatisticas$/, nome: "estatisticas", renderizar: (conteudo) => renderizarEstatisticas(conteudo) },
 ];
 
 let limparTelaAnterior = null;

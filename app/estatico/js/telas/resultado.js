@@ -52,7 +52,8 @@ export async function renderizarResultado(conteudo, sessaoId) {
       "div",
       { classe: "barra-acoes" },
       botaoRefazer,
-      criarElemento("a", { classe: "botao botao-secundario", href: "#/estudar", texto: "Montar nova sessão" })
+      criarElemento("a", { classe: "botao botao-secundario", href: "#/estudar", texto: "Montar nova sessão" }),
+      criarElemento("a", { classe: "botao botao-discreto", href: "#/estatisticas", texto: "Ver estatísticas" })
     ),
     areaErro
   );
