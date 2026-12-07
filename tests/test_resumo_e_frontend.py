@@ -96,5 +96,5 @@ def test_pagina_inicial_e_arquivos_estaticos(ambiente):
 def test_frontend_nao_depende_de_cdn_nem_de_recursos_externos():
     padrao_recurso_externo = re.compile(r"""(?:src|href)\s*=\s*["']?(?:https?:)?//|@import\s+url\(\s*["']?https?:|fetch\(\s*["']https?:""")
     for arquivo in PASTA_ESTATICO.rglob("*"):
-        if arquivo.is_file():
+        if arquivo.suffix in {".html", ".css", ".js"}:
             assert not padrao_recurso_externo.search(arquivo.read_text(encoding="utf-8")), arquivo

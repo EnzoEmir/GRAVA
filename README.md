@@ -86,6 +86,15 @@ Se preferir fazer à mão: crie um ambiente virtual, instale o `requirements.txt
 
 O app escuta apenas em `127.0.0.1`, ou seja, só o próprio computador acessa. O banco `dados/progresso.db` é criado automaticamente na primeira execução.
 
+### Atalho na área de trabalho
+
+Para abrir o GRAVA por um ícone, crie o atalho uma vez:
+
+- **Windows:** dê dois cliques em `criar-atalho.bat`. Aparece o ícone **GRAVA** na área de trabalho.
+- **Linux:** rode `bash criar-atalho.sh`. O GRAVA aparece no menu de aplicativos e, se existir, na área de trabalho. Em alguns ambientes, como o GNOME, pode ser preciso clicar com o botão direito no ícone e escolher **Permitir executar**.
+
+O atalho abre uma janela de terminal junto com o navegador. Deixe essa janela aberta enquanto estuda: fechá-la encerra o app. Se mover a pasta do projeto, rode o script de novo para atualizar o atalho.
+
 ## Como processar um documento com o `/estudar`
 
 1. Abra a pasta do projeto no VS Code com a extensão do Claude Code instalada (ou rode `claude` no terminal, dentro da pasta).
@@ -174,6 +183,8 @@ Para validar os materiais: `python -m validador --todos` (ou `python -m validado
 ├── dados/                      progresso.db, criado automaticamente (fora do Git)
 ├── tests/                      testes com pytest e Playwright
 ├── CLAUDE.md                   regras do projeto para o Claude Code
+├── criar-atalho.bat            cria o atalho na área de trabalho no Windows
+├── criar-atalho.sh             cria o atalho no menu e na área de trabalho no Linux
 ├── iniciar.bat                 inicia o app no Windows
 ├── iniciar.sh                  inicia o app no Linux
 ├── requirements.txt            dependências do app
